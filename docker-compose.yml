@@ -2,7 +2,7 @@ services:
 
   nginx:
     image: orthancteam/orthanc-nginx-certbot:26.11.1
-    depends_on: [orthanc, keycloak, meddream, ohif]
+    depends_on: [orthanc, keycloak, meddream-viewer, ohif]
     restart: unless-stopped
     ports: ["80:80", "443:443"]
     environment:
