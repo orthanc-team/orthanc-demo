@@ -265,20 +265,6 @@ services:
       POSTGRES_USER: "keycloak"
       POSTGRES_DB: "keycloak"
 
-
-  orthanc-cleaner:
-    image: orthancteam/python-orthanc-tools:0.23.0
-    depends_on: [orthanc-for-api]
-    volumes: ["./labels.csv:/labels.csv"]
-    environment:
-        ORTHANC_URL: "http://orthanc-for-api:8042"
-        ORTHANC_USER: "test"
-        LABELS_FILE_PATH: "/labels.csv"
-        EXECUTION_TIME: "01:00"
-    entrypoint: python -m orthanc_tools.orthanc_cleaner
-    env_file:
-      - ./secrets/ORTHANC_PWD.env
-
 ### monitoring
 
   prometheus:
